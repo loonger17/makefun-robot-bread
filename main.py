@@ -351,6 +351,21 @@ def robot(c, rng):
               rng.choice(("#fff7dc", "#fffbe9", "#f6e8ca")), -.3, .88)
 
 
+def flour_dust(c, rng):
+    """Add a compact, upward drifting cloud where the robot handles dough."""
+    e = c.oval
+    for _ in range(34):
+        x = rng.gauss(566, 44)
+        y = rng.gauss(706, 25) - max(0, x - 566) * .16
+        r = rng.uniform(1.1, 3.8)
+        e(x, y, r * 1.45, r * .72,
+          rng.choice(("#fff9e7", "#fff4d5", "#f8e8c9")),
+          rng.uniform(-.45, .45), rng.uniform(.48, .82))
+    for x, y, r in [(520, 681, 2.8), (552, 662, 2.2), (590, 674, 3.1),
+                    (616, 699, 2.4), (575, 721, 1.8)]:
+        e(x, y, r, r, "#fffdf0", alpha=.92)
+
+
 def bread(c, rng):
     p, e, s = c.shape, c.oval, c.stroke
     for x, y in [(358, 423), (730, 460)]:
@@ -424,6 +439,7 @@ def draw():
     floor(c, rng)
     robot(c, rng)
     bread(c, rng)
+    flour_dust(c, rng)
     # 两道蒸汽向缺口上方回卷；亮边和短落影让它在奶油背景上仍可读。
     for width, start, segments in [
         (8, (791, 214), ((832, 186, 807, 168, 790, 155),
@@ -435,6 +451,10 @@ def draw():
                  *(tuple(v+(2, 3)[j % 2] for j, v in enumerate(seg))
                    for seg in segments), alpha=.30)
         c.stroke("#fff7df", width, start, *segments, alpha=.98)
+        c.stroke("#ffffff", max(2, width // 3),
+                 (start[0] - 1, start[1] - 2),
+                 *(tuple(v + (-1, -2)[j % 2] for j, v in enumerate(seg))
+                   for seg in segments), alpha=.58)
     for x, y, r in [(258, 228, 15), (294, 254, 8), (482, 230, 14),
                     (882, 302, 16), (900, 331, 7), (279, 527, 18),
                     (301, 559, 9), (788, 568, 17), (762, 600, 8),
